@@ -23,7 +23,7 @@ public class AppOrderTest {
     }
 
     @BeforeEach
-    void setUp () {
+    void setUp() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--no-sandbox");
@@ -33,24 +33,22 @@ public class AppOrderTest {
     }
 
     @AfterEach
-    public  void  tearDown() {
+    public void tearDown() {
         driver.quit();
         driver = null;
     }
+
     @Test
-    void shouldSubmitRequestTest () {
-       driver.findElement(By.cssSelector("[data-test-id='name'] .input__control")).sendKeys("Иванов Константин");
-       driver.findElement(By.cssSelector("[data-test-id='phone'] .input__control")).sendKeys("+79574562231");
-       driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
-       driver.findElement(By.cssSelector("button[type='button']")).click();
+    void shouldSubmitRequestTest() {
+        driver.findElement(By.cssSelector("[data-test-id='name'] .input__control")).sendKeys("Иванов Константин");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] .input__control")).sendKeys("+79574562231");
+        driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
+        driver.findElement(By.cssSelector("button[type='button']")).click();
 
-       WebElement result = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
-       assertTrue(result.isDisplayed());
-       assertEquals("Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.", result.getText().trim());
+        WebElement result = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
+        assertTrue(result.isDisplayed());
+        assertEquals("Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.", result.getText().trim());
     }
-
-
-
 
 
 }

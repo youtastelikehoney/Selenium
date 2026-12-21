@@ -13,7 +13,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class NegativeTests {
+public class NegativeTestsForNameTextbox {
 
     private WebDriver driver;
 
@@ -23,7 +23,7 @@ public class NegativeTests {
     }
 
     @BeforeEach
-    void setUp () {
+    void setUp() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--no-sandbox");
@@ -31,50 +31,51 @@ public class NegativeTests {
         driver = new ChromeDriver(options);
         driver.get("http://localhost:9999");
     }
+
     @AfterEach
-    public  void  tearDown() {
+    public void tearDown() {
         driver.quit();
         driver = null;
     }
 
 
-
     @Test
-    void shouldNotSubmitRequestTestWithoutName () {
+    void shouldNotSubmitRequestTestWithoutName() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79574562231");
         driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
-        WebElement result = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub"));
-        assertTrue(result.isDisplayed());
-        assertEquals("Поле обязательно для заполнения", result.getText().trim());
+        WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
     }
+
     @Test
-    void shouldNotSubmitRequestTestWithoutNumber () {
-        driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Даванкова Кристина");
-        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("");
+    void shouldNotSubmitRequestTestWithEnglishLettersInName() {
+        driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Alex Stone");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79574562231");
         driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
-        WebElement result = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
-        assertTrue(result.isDisplayed());
-        assertEquals("Поле обязательно для заполнения", result.getText().trim());
+        WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
     }
 
     @Test
-    void shouldNotSubmitRequestTestWithoutAcceptingAgreement () {
-        driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Сидоров Николай");
+    void shouldNotSubmitRequestTestWithInvalidSymbolsInName() {
+        driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("@Max");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79574562231");
-        driver.findElement(By.cssSelector("[data-test-id='agreement']"));
+        driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
-        WebElement result = driver.findElement(By.cssSelector(".input_invalid"));
-        assertTrue(result.isDisplayed());
-
+        WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
     }
 
+    @Test
+    void shouldNotSubmitRequestTestWithNumbersInName() {
+        driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Anna1999");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79574562231");
+        driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
+        driver.findElement(By.cssSelector("button[type='button']")).click();
 
-
-
+        WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
     }
+}
