@@ -11,6 +11,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 public class NegativeTestsForPhoneTextbox {
 
     private WebDriver driver;
@@ -44,6 +46,7 @@ public class NegativeTestsForPhoneTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -54,6 +57,7 @@ public class NegativeTestsForPhoneTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -64,6 +68,7 @@ public class NegativeTestsForPhoneTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -74,6 +79,7 @@ public class NegativeTestsForPhoneTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -84,6 +90,7 @@ public class NegativeTestsForPhoneTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -94,5 +101,6 @@ public class NegativeTestsForPhoneTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
+        assertTrue(result.isDisplayed());
     }
 }

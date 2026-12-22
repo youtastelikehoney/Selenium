@@ -47,6 +47,7 @@ public class NegativeTestsForNameTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -57,6 +58,7 @@ public class NegativeTestsForNameTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -67,6 +69,7 @@ public class NegativeTestsForNameTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
+        assertTrue(result.isDisplayed());
     }
 
     @Test
@@ -77,5 +80,6 @@ public class NegativeTestsForNameTextbox {
         driver.findElement(By.cssSelector("button[type='button']")).click();
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
+        assertTrue(result.isDisplayed());
     }
 }
