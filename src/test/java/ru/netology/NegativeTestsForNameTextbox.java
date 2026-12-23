@@ -48,6 +48,8 @@ public class NegativeTestsForNameTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub"));
+        assertEquals("Поле обязательно для заполнения", error.getText().trim());
     }
 
     @Test
@@ -59,6 +61,9 @@ public class NegativeTestsForNameTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub"));
+        assertEquals("Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.", error.getText().trim());
+
     }
 
     @Test
@@ -70,6 +75,8 @@ public class NegativeTestsForNameTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub"));
+        assertEquals("Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.", error.getText().trim());
     }
 
     @Test
@@ -81,5 +88,7 @@ public class NegativeTestsForNameTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='name']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub"));
+        assertEquals("Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.", error.getText().trim());
     }
 }

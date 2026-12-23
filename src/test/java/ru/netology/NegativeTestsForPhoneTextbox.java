@@ -11,6 +11,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class NegativeTestsForPhoneTextbox {
@@ -47,6 +48,8 @@ public class NegativeTestsForPhoneTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
+        assertEquals("Поле обязательно для заполнения", error.getText().trim());
     }
 
     @Test
@@ -58,6 +61,8 @@ public class NegativeTestsForPhoneTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", error.getText().trim());
     }
 
     @Test
@@ -69,6 +74,8 @@ public class NegativeTestsForPhoneTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", error.getText().trim());
     }
 
     @Test
@@ -80,6 +87,8 @@ public class NegativeTestsForPhoneTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", error.getText().trim());
     }
 
     @Test
@@ -91,6 +100,8 @@ public class NegativeTestsForPhoneTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", error.getText().trim());
     }
 
     @Test
@@ -102,5 +113,7 @@ public class NegativeTestsForPhoneTextbox {
 
         WebElement result = driver.findElement(By.cssSelector(".input_invalid[data-test-id='phone']"));
         assertTrue(result.isDisplayed());
+        WebElement error = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub"));
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", error.getText().trim());
     }
 }
